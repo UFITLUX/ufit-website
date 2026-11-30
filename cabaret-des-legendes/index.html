@@ -56,8 +56,7 @@ a{color:var(--or-clair)}
   background:
     repeating-conic-gradient(from -90deg at 50% 108%, rgba(217,180,90,.13) 0deg 2.2deg, transparent 2.2deg 7.5deg) ,
     radial-gradient(ellipse at 50% 100%, rgba(217,180,90,.16), transparent 60%),
-    var(--laque);
-  margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 5rem)}
+    var(--laque)}
 .ouverture .cadre{display:flex;flex-direction:column;align-items:center;gap:1.4rem}
 .presentent{font-family:var(--f-texte);text-transform:uppercase;letter-spacing:.35em;font-size:.85rem;color:var(--ivoire-2);font-weight:600}
 .titre-principal{font-family:var(--f-deco);text-transform:uppercase;line-height:.95;color:var(--or-clair);font-size:clamp(3rem,10vw,7.5rem);letter-spacing:.06em;text-shadow:0 0 40px rgba(240,213,140,.25)}
@@ -127,6 +126,24 @@ textarea{min-height:110px;resize:vertical;border:1px solid var(--or);padding:.7r
 .contact-direct{color:var(--ivoire-2)}
 .contact-direct code{font-family:var(--f-texte);color:var(--or-clair);font-weight:600;user-select:all}
 
+/* Menu fixe */
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+section[id],header[id]{scroll-margin-top:64px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--laque)}
+.menu{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:rgba(12,11,10,.94);border-bottom:1px solid var(--or);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.menu ul{max-width:1100px;margin:0 auto;padding:0;list-style:none;display:flex;align-items:center;gap:1.6rem;height:56px;overflow-x:auto;scrollbar-width:none}
+.menu ul::-webkit-scrollbar{display:none}
+.menu li{flex:none}
+.menu a{text-decoration:none;color:var(--ivoire);font-size:.78rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.menu a:hover{color:var(--or-clair)}
+.menu .accueil{font-family:var(--f-deco);font-size:1.15rem;letter-spacing:.1em;color:var(--or-clair);display:flex;align-items:center;gap:.5rem}
+.menu .accueil svg{width:28px;height:15px;color:var(--or)}
+.menu .pousse{margin-left:auto}
+.menu .devis-btn{background:var(--or);color:var(--encre);padding:.55rem 1rem}
+.menu .devis-btn:hover{background:var(--or-clair);color:var(--encre)}
+@media (max-width:700px){.menu .secondaire{display:none}.menu ul{gap:1rem}}
+
 footer{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:2.5rem;text-align:center;color:var(--ivoire-2);font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;border-top:1px solid rgba(217,180,90,.4)}
 
 @media (prefers-reduced-motion:no-preference){
@@ -155,7 +172,18 @@ footer{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16
   <symbol id="eventail" viewBox="0 0 64 34"><g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 33 A30 30 0 0 1 62 33"/><path d="M12 33 A20 20 0 0 1 52 33"/><path d="M22 33 A10 10 0 0 1 42 33"/><path d="M32 33 V3 M32 33 L11 12 M32 33 L53 12 M32 33 L4 25 M32 33 L60 25"/></g></symbol>
 </svg>
 
-<header class="bande ouverture">
+<nav class="menu" aria-label="Menu du site">
+  <ul>
+    <li><a class="accueil" href="#accueil"><svg aria-hidden="true"><use href="#losange"/></svg>Accueil</a></li>
+    <li class="secondaire"><a href="#spectacle">Le spectacle</a></li>
+    <li class="secondaire"><a href="#pour-qui">Pour qui</a></li>
+    <li class="secondaire"><a href="#affiches">Déjà à l'affiche</a></li>
+    <li class="secondaire"><a href="#troupe">La troupe</a></li>
+    <li class="pousse"><a class="devis-btn" href="#devis">Devis</a></li>
+  </ul>
+</nav>
+
+<header class="bande ouverture" id="accueil">
   <div class="cadre">
     <p class="presentent">Les Poissons Rouges &amp; les Crazy Paillettes présentent</p>
     <h1 class="titre-principal"><small>une soirée jazz &amp; cabaret</small>Le Cabaret<br>des Légendes</h1>
@@ -197,7 +225,7 @@ footer{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16
   </div>
 </section>
 
-<section class="bande">
+<section class="bande" id="pour-qui">
   <div class="cadre">
     <h2>Pour votre événement</h2>
     <div class="trio">
@@ -208,7 +236,7 @@ footer{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16
   </div>
 </section>
 
-<section class="bande alt">
+<section class="bande alt" id="affiches">
   <div class="cadre">
     <h2>Déjà à l'affiche</h2>
     <p class="plume" style="margin-top:.8rem">Déjà joués à Ars-sur-Moselle et Corny-sur-Moselle</p>
@@ -225,7 +253,7 @@ footer{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16
   </div>
 </section>
 
-<section class="bande">
+<section class="bande" id="troupe">
   <div class="cadre">
     <h2>La troupe</h2>
     <div class="orne" aria-hidden="true" style="margin-top:1rem"><svg><use href="#losange"/></svg></div>
