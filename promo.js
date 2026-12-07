@@ -1,9 +1,9 @@
 // U'Fit — bandeau "bon cadeau" (fêtes de fin d'année).
-// S'auto-masque après le 24/12/2026 à 23h59. Pour le rallumer plus tard :
+// S'auto-masque après le 25/12/2026 à 23h59. Pour le rallumer plus tard :
 // changer la date ci-dessous, le texte et le lien.
 (function () {
-  // Ne plus rien afficher à partir du 25 décembre 2026
-  if (Date.now() >= Date.parse("2026-12-25T00:00:00")) return;
+  // Ne plus rien afficher à partir du 26 décembre 2026
+  if (Date.now() >= Date.parse("2026-12-26T00:00:00")) return;
   if (document.getElementById("ufit-promo")) return;
 
   var en = (document.documentElement.lang || "fr").toLowerCase().indexOf("en") === 0;
