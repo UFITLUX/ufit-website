@@ -7,6 +7,67 @@ const TO = "ufitlux@gmail.com";
 const FROM = "U'Fit <notifications@ufit.lu>";
 const REPLY_FALLBACK = "ufitlux@gmail.com";
 
+// Coordonnées bancaires, identiques à celles de l'appli (lib/bank.ts).
+const BANK = {
+  holder: "TEAM U'FIT",
+  iban: "LU26 0019 7555 6216 4000",
+  bic: "BCEELULL",
+};
+
+// Mail envoyé à l'acheteur d'un bon cadeau, repris du mail de virement de
+// l'appli : même structure, même ton, mêmes coordonnées.
+function giftEmail(d) {
+  const p = (t) =>
+    `<p style="font-size:15px;line-height:1.65;margin:0 0 16px">${t}</p>`;
+  const row = (k, v) =>
+    `<tr><td style="padding:5px 16px 5px 0;color:#8a857b">${k}</td><td style="padding:5px 0"><strong>${v}</strong></td></tr>`;
+
+  const recap =
+    `<table style="font-size:15px;line-height:1.5;margin:0 0 20px">` +
+    row("Offert à", esc(d.beneficiaire || "—")) +
+    row("Le cadeau", esc(d.type || "—")) +
+    (d.montant ? row("Montant", esc(d.montant)) : "") +
+    `</table>`;
+
+  const bankBox =
+    `<div style="background:#faf8f3;border-left:3px solid #C8A96E;padding:16px 18px;margin:0 0 20px">` +
+    `<table style="font-size:15px;line-height:1.6">` +
+    row("Titulaire", BANK.holder) +
+    row("IBAN", BANK.iban) +
+    row("BIC", BANK.bic) +
+    row("Communication", esc(d.reference)) +
+    `</table></div>`;
+
+  const body =
+    p(`Bonjour ${esc(d.acheteur) || ""},`) +
+    p("Merci ! Votre demande de bon cadeau est bien enregistr&eacute;e. Voici le r&eacute;capitulatif :") +
+    recap +
+    p(
+      "Pour la finaliser, merci d'effectuer un <strong>virement bancaire</strong> avec les coordonn&eacute;es ci-dessous. <strong>Nous vous envoyons le bon d&egrave;s que nous avons re&ccedil;u le paiement.</strong>",
+    ) +
+    bankBox +
+    p(
+      "Merci de recopier la communication telle quelle : c'est ce qui nous permet de rattacher votre virement &agrave; votre bon.",
+    ) +
+    p("<strong>Inutile de refaire la demande :</strong> elle est bien enregistr&eacute;e de notre c&ocirc;t&eacute;, il ne manque que le virement.") +
+    p("Une question ? R&eacute;pondez simplement &agrave; ce mail.") +
+    p("&Agrave; tr&egrave;s vite,<br><em>Meghan &amp; l'&eacute;quipe U'Fit</em>");
+
+  return `<div style="margin:0;background:#f4f1ea;padding:24px 12px;font-family:Helvetica,Arial,sans-serif;color:#2b2b2b">
+  <div style="max-width:520px;margin:0 auto;background:#ffffff;border-top:4px solid #C8A96E;border-radius:4px;overflow:hidden">
+    <div style="padding:30px 34px">
+      <div style="font-size:26px;font-weight:bold;letter-spacing:.02em;color:#111">U<span style="color:#C8A96E">&#39;</span>Fit</div>
+      <div style="width:46px;height:2px;background:#C8A96E;margin:14px 0 22px"></div>
+      ${body}
+    </div>
+    <div style="background:#faf8f3;padding:16px 34px;font-size:12px;color:#8a857b;border-top:1px solid #eee">
+      Une question, un souci ? &Eacute;crivez-nous sur <a href="https://wa.me/33642873181" style="color:#8a857b">WhatsApp</a> ou &agrave; <a href="mailto:ufitlux@gmail.com" style="color:#8a857b">ufitlux@gmail.com</a>.
+      <div style="margin-top:10px">U&#39;Fit Luxembourg &middot; Salle Fit &amp; Fresh, 15 Av. de la Fa&iuml;encerie, Limpertsberg</div>
+    </div>
+  </div>
+</div>`;
+}
+
 function esc(s) {
   return String(s)
     .replace(/&/g, "&amp;")
@@ -175,6 +236,36 @@ module.exports = async (req, res) => {
   } catch (e) {
     res.status(502).json({ success: false, message: "Erreur d'envoi." });
     return;
+  }
+
+  // Bon cadeau : l'acheteur reçoit tout de suite l'IBAN, comme pour un
+  // abonnement. Les autres sujets ne déclenchent aucun envoi vers le visiteur.
+  const estBonCadeau = /bon cadeau|gift voucher/i.test(subject);
+  if (estBonCadeau && replyTo) {
+    const acheteur = String(b.Nom || b.Name || b.nom || "").trim();
+    const beneficiaire = String(b["Offert à"] || b["For whom"] || "").trim();
+    const type = String(b["Type de bon"] || b["Voucher type"] || "").trim();
+    const montant = String(b.Montant || b.Amount || "").trim();
+    const reference = ["Bon cadeau", acheteur].filter(Boolean).join(" · ");
+    try {
+      await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${RESEND_API_KEY}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from: FROM,
+          to: [replyTo],
+          reply_to: REPLY_FALLBACK,
+          subject: "Votre bon cadeau U'Fit — coordonnées pour le virement",
+          html: giftEmail({ acheteur, beneficiaire, type, montant, reference }),
+        }),
+      });
+    } catch (e) {
+      // Un mail de confirmation raté ne doit pas faire échouer la demande :
+      // U'Fit a déjà reçu la sienne, Meghan peut relancer à la main.
+    }
   }
 
   respond(req, res, next, true);
