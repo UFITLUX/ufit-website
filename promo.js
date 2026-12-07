@@ -1,26 +1,28 @@
-// U'Fit — bandeau "reprise des cours" (rentrée). S'auto-masque après le 16/09/2026.
+// U'Fit — bandeau "bon cadeau" (fêtes de fin d'année).
+// S'auto-masque après le 24/12/2026 à 23h59. Pour le rallumer plus tard :
+// changer la date ci-dessous, le texte et le lien.
 (function () {
-  // Ne plus rien afficher à partir du 17 septembre 2026
-  if (Date.now() >= Date.parse("2026-09-17T00:00:00")) return;
+  // Ne plus rien afficher à partir du 25 décembre 2026
+  if (Date.now() >= Date.parse("2026-12-25T00:00:00")) return;
   if (document.getElementById("ufit-promo")) return;
 
   var en = (document.documentElement.lang || "fr").toLowerCase().indexOf("en") === 0;
   var a = document.createElement("a");
   a.id = "ufit-promo";
   a.className = "ufit-promo";
-  a.href = en ? "https://app.ufit.lu?lang=en" : "https://app.ufit.lu?lang=fr";
+  a.href = en ? "/en/contact.html" : "/contact.html";
   a.setAttribute(
     "aria-label",
     en
-      ? "Classes resume Wednesday 16 September — book your free class"
-      : "Reprise des cours le mercredi 16 septembre — réservez votre cours gratuit",
+      ? "Give a U'Fit gift voucher: any class, or a voucher of the amount of your choice"
+      : "Offrez un bon cadeau U'Fit : tous les cours, ou un bon du montant de votre choix",
   );
   a.innerHTML =
     '<span class="star" aria-hidden="true">✦</span>' +
     '<span class="txt">' +
     (en
-      ? "<b>Classes resume Wednesday 16 September</b> — first class free"
-      : "<b>Reprise des cours le mercredi 16 septembre</b> — 1<sup>er</sup> cours gratuit") +
+      ? "<b>Give a U'Fit gift voucher</b> — any class, or a voucher of the amount of your choice"
+      : "<b>Offrez un bon cadeau U'Fit</b> — tous les cours, ou un bon du montant de votre choix") +
     "</span>" +
     '<span class="star" aria-hidden="true">✦</span>';
 
