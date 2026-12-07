@@ -44,7 +44,7 @@
   var a = document.createElement("a");
   a.id = "ufit-promo";
   a.className = "ufit-promo";
-  a.href = en ? "/en/contact.html" : "/contact.html";
+  a.href = en ? "/en/cadeau.html" : "/cadeau.html";
   a.setAttribute(
     "aria-label",
     en
