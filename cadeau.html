@@ -36,6 +36,9 @@
 .gift h3{font-size:24px; margin:0 0 10px}
 .gift p{color:var(--iv2); font-size:14.5px; margin:0 0 10px}
 .gift .px{color:var(--or); font-size:14px; font-weight:600}
+.cform .choix{margin:0 0 14px}
+.cform .opt{display:flex; align-items:center; gap:9px; font-size:14.5px; color:var(--ivoire); margin:0 0 8px; cursor:pointer}
+.cform .opt input{width:auto; margin:0; accent-color:var(--rouge)}
 @media(max-width:860px){.gift-grid{grid-template-columns:1fr}}
 </style>
 <meta name="msvalidate.01" content="D6CDC6D208544F20F2C8E965003C258A" />
@@ -107,7 +110,16 @@
       <label>Votre e-mail *</label>
       <input type="email" name="Email" required>
       <label>Offert à *</label>
-      <input type="text" name="Offert à" required>
+      <input type="text" name="Offert à" placeholder="Prénom et nom de la personne" required>
+      <label>À qui envoyons-nous le bon ? *</label>
+      <div class="choix">
+        <label class="opt"><input type="radio" name="Envoi du bon" value="À l'acheteur" checked> À moi, je l'offrirai moi-même</label>
+        <label class="opt"><input type="radio" name="Envoi du bon" value="Au bénéficiaire" id="envoi-direct"> Directement à la personne</label>
+      </div>
+      <div id="bloc-benef" hidden>
+        <label>E-mail du bénéficiaire</label>
+        <input type="email" name="E-mail du bénéficiaire" placeholder="pour lui envoyer le bon directement">
+      </div>
       <label>Ce que vous offrez *</label>
       <select name="Type de bon" required>
         <option value="">Choisissez…</option>
@@ -148,5 +160,18 @@
 <script src="app.js" defer></script>
 <script src="/promo.js" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script>
+// Le mail du bénéficiaire ne sert que si l'acheteur demande l'envoi direct.
+(function () {
+  var bloc = document.getElementById("bloc-benef");
+  if (!bloc) return;
+  document.querySelectorAll('input[type="radio"]').forEach(function (r) {
+    r.addEventListener("change", function () {
+      var direct = document.getElementById("envoi-direct");
+      bloc.hidden = !(direct && direct.checked);
+    });
+  });
+})();
+</script>
 </body>
 </html>

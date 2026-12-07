@@ -14,6 +14,49 @@ const BANK = {
   bic: "BCEELULL",
 };
 
+// Enregistre la vente dans Supabase, pour les statistiques de l'admin.
+// Best effort : si la base refuse, la demande part quand même par mail.
+async function saveGiftVoucher(d) {
+  const url = process.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_SECRET_KEY;
+  if (!url || !key) return;
+  try {
+    await fetch(url + "/rest/v1/gift_vouchers", {
+      method: "POST",
+      headers: {
+        apikey: key,
+        Authorization: "Bearer " + key,
+        "Content-Type": "application/json",
+        Prefer: "return=minimal",
+      },
+      body: JSON.stringify({
+        buyer_name: d.acheteur || "—",
+        buyer_email: d.acheteurEmail,
+        beneficiary_name: d.beneficiaire || "—",
+        beneficiary_email: d.beneficiaireEmail || null,
+        delivery: d.envoiDirect ? "beneficiary" : "buyer",
+        gift_type: d.type || "—",
+        amount_cents: d.montantCents,
+        message: d.message || null,
+        reference: d.reference,
+        lang: d.lang,
+      }),
+    });
+  } catch (e) {
+    // Les statistiques ne doivent jamais bloquer une vente.
+  }
+}
+
+// Montant en centimes : soit le prix affiché dans le libellé choisi
+// (« … (250 €) »), soit la somme saisie pour un bon libre.
+function montantEnCents(type, saisi) {
+  const dansLeType = /\((\d+(?:[.,]\d+)?)\s*€\)/.exec(type || "");
+  const brut = dansLeType ? dansLeType[1] : (saisi || "").replace(/[^\d.,]/g, "");
+  if (!brut) return null;
+  const n = parseFloat(String(brut).replace(",", "."));
+  return Number.isFinite(n) && n > 0 ? Math.round(n * 100) : null;
+}
+
 // Mail envoyé à l'acheteur d'un bon cadeau, repris du mail de virement de
 // l'appli : même structure, même ton, mêmes coordonnées.
 function giftEmail(d) {
@@ -247,6 +290,24 @@ module.exports = async (req, res) => {
     const type = String(b["Type de bon"] || b["Voucher type"] || "").trim();
     const montant = String(b.Montant || b.Amount || "").trim();
     const reference = ["Bon cadeau", acheteur].filter(Boolean).join(" · ");
+    const envoi = String(b["Envoi du bon"] || b["Voucher delivery"] || "").toLowerCase();
+    const envoiDirect = /bénéficiaire|beneficiaire|recipient/.test(envoi);
+    const beneficiaireEmail = String(
+      b["E-mail du bénéficiaire"] || b["Recipient email"] || "",
+    ).trim();
+
+    await saveGiftVoucher({
+      acheteur,
+      acheteurEmail: replyTo,
+      beneficiaire,
+      beneficiaireEmail,
+      envoiDirect,
+      type,
+      montantCents: montantEnCents(type, montant),
+      message: String(b.Message || "").trim(),
+      reference,
+      lang: b["Voucher type"] ? "en" : "fr",
+    });
     try {
       await fetch("https://api.resend.com/emails", {
         method: "POST",
