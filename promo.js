@@ -1,10 +1,21 @@
 // U'Fit — bandeau "bon cadeau" (fêtes de fin d'année).
-// S'auto-masque après le 25/12/2026 à 23h59. Pour le rallumer plus tard :
-// changer la date ci-dessous, le texte et le lien.
+// S'allume et s'éteint tout seul, CHAQUE ANNÉE : visible du 1er novembre au
+// 25 décembre inclus, invisible le reste du temps. Il n'y a plus de date à
+// changer d'une année sur l'autre (décidé avec Julien le 08/12/2026 : après
+// Halloween, à partir de début novembre).
+// Pour déplacer la période : les deux lignes PREMIER_MOIS / DERNIER_JOUR.
 // Styles et animations injectés ici : style.css n'est pas touché.
 (function () {
-  // Ne plus rien afficher à partir du 26 décembre 2026
-  if (Date.now() >= Date.parse("2026-12-26T00:00:00")) return;
+  var PREMIER_MOIS = 10; // novembre (janvier = 0)
+  var DERNIER_MOIS = 11; // décembre
+  var DERNIER_JOUR = 25; // visible le 25, plus rien le 26
+
+  var maintenant = new Date();
+  var mois = maintenant.getMonth();
+  var dansLaPeriode =
+    mois === PREMIER_MOIS ||
+    (mois === DERNIER_MOIS && maintenant.getDate() <= DERNIER_JOUR);
+  if (!dansLaPeriode) return;
   if (document.getElementById("ufit-promo")) return;
 
   var en = (document.documentElement.lang || "fr").toLowerCase().indexOf("en") === 0;
