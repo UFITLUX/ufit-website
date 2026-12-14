@@ -62,12 +62,12 @@
         return en ? "/en/cadeau.html" : "/cadeau.html";
       },
       aria: {
-        fr: "Offrez un bon cadeau U'Fit : tous les cours, ou un bon du montant de votre choix",
-        en: "Give a U'Fit gift voucher: any class, or a voucher of the amount of your choice",
+        fr: "Offrez un bon cadeau U'Fit",
+        en: "Give a U'Fit gift voucher",
       },
       texte: {
-        fr: "<b>Offrez un bon cadeau U'Fit</b> — tous les cours, ou un bon du montant de votre choix",
-        en: "<b>Give a U'Fit gift voucher</b> — any class, or a voucher of the amount of your choice",
+        fr: "<b>Offrez un bon cadeau U'Fit</b>",
+        en: "<b>Give a U'Fit gift voucher</b>",
       },
       habillage: "fetes", // flocons, paillette dorée, pères Noël
     },
