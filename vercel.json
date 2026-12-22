@@ -40,6 +40,8 @@
     { "source": "/questionnaire", "destination": "/mariage.html#questionnaire", "permanent": false },
     { "source": "/cadeau", "destination": "/cadeau.html", "permanent": false },
     { "source": "/gift", "destination": "/en/cadeau.html", "permanent": false },
+    { "source": "/ecoles", "destination": "/ecoles.html", "permanent": false },
+    { "source": "/schools", "destination": "/en/ecoles.html", "permanent": false },
     { "source": "/questionnaire-mariage", "destination": "/mariage.html#questionnaire", "permanent": false },
     { "source": "/questionnaire-invites", "destination": "/mariage.html#questionnaire-invites", "permanent": false },
     { "source": "/wedding-questionnaire", "destination": "/en/mariage.html#questionnaire", "permanent": false },
