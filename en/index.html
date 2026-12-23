@@ -116,19 +116,21 @@
 <section class="section wine">
   <div class="wrap">
     <h2 class="sec-title">More than classes — a stage experience</h2>
-    <p class="sec-lead" style="margin-bottom:40px">Our upcoming shows: come and cheer us on! Every year, U'Fit takes the stage: shows, cabaret and musicals.</p>
-    <div class="shows-grid">
-      <div class="poster"><img src="/assets/affiche-cabaret-reves.jpg" alt="Le Cabaret des Rêves"/></div>
+    <p class="sec-lead" style="margin-bottom:40px">Every year, U'Fit takes the stage: shows, cabaret and musicals. Come and cheer us on!</p>
+    <div class="shows-grid" data-fin="2027-03-21T20:00:00+01:00">
+      <div class="poster" style="max-width:440px;width:100%;margin:0 auto"><img src="/assets/affiche-histoire-de-jazz.jpg" alt="Poster of the show Une histoire de Jazz, 20 and 21 March 2027 in Corny-sur-Moselle" loading="lazy"/></div>
       <div>
-        <h2 style="font-size:34px;margin:10px 0 8px">Le Cabaret des Rêves</h2>
-        <p class="lead" style="margin-bottom:18px">"A romance in Montmartre" — a musical, featuring the U'Fit dancers.</p>
+        <div class="eyebrow">Next show</div>
+        <h2 style="font-size:34px;margin:10px 0 8px">Une histoire de Jazz…</h2>
+        <p class="lead" style="margin-bottom:18px">The new jazz cabaret from the jazz band Les Poissons Rouges and the Crazy Paillettes, U'Fit's own troupe. Jazz, laughter and emotion, with dancers and musicians on stage.</p>
         <ul class="dates">
-          <li><a href="https://www.helloasso.com/associations/dreamshowprod/evenements/le-cabaret-des-reves-aumetz" target="_blank" rel="noopener">26 September 2026<small>Aumetz</small></a></li>
-          <li><a href="https://www.helloasso.com/associations/dreamshowprod/evenements/le-cabaret-des-reves-112-terville" target="_blank" rel="noopener">3 October 2026<small>Le 112 · Terville</small></a></li>
+          <li>Saturday 20 March 2027, 8:30 pm<small>Salle des fêtes · Corny-sur-Moselle, France (near Metz)</small></li>
+          <li>Sunday 21 March 2027, 3 pm<small>Salle des fêtes · Corny-sur-Moselle, France (near Metz)</small></li>
         </ul>
         <a href="/en/spectacles.html" class="btn btn-red">See our shows</a>
       </div>
     </div>
+    <div data-apres="2027-03-21T20:00:00+01:00" style="display:none"><a href="/en/spectacles.html" class="btn btn-red">See our shows</a></div>
   </div>
 </section>
 
@@ -218,5 +220,10 @@
 </script>
 <script src="/promo.js" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script>
+/* Upcoming show: hidden once the last performance is over. */
+document.querySelectorAll('[data-fin]').forEach(function(e){if(new Date()>new Date(e.getAttribute('data-fin')))e.style.display='none'});
+document.querySelectorAll('[data-apres]').forEach(function(e){if(new Date()>new Date(e.getAttribute('data-apres')))e.style.display=''});
+</script>
 </body>
 </html>

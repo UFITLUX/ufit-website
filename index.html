@@ -116,19 +116,21 @@
 <section class="section wine">
   <div class="wrap">
     <h2 class="sec-title">Plus que des cours, une expérience sur scène</h2>
-    <p class="sec-lead" style="margin-bottom:40px">Nos prochains spectacles : venez nous applaudir ! Chaque année, U'Fit monte sur scène : spectacles, cabaret et comédies musicales.</p>
-    <div class="shows-grid">
-      <div class="poster"><img src="/assets/affiche-cabaret-reves.jpg" alt="Le Cabaret des Rêves"/></div>
+    <p class="sec-lead" style="margin-bottom:40px">Chaque année, U'Fit monte sur scène : spectacles, cabaret et comédies musicales. Venez nous applaudir !</p>
+    <div class="shows-grid" data-fin="2027-03-21T20:00:00+01:00">
+      <div class="poster" style="max-width:440px;width:100%;margin:0 auto"><img src="/assets/affiche-histoire-de-jazz.jpg" alt="Affiche du spectacle Une histoire de Jazz, les 20 et 21 mars 2027 à Corny-sur-Moselle" loading="lazy"/></div>
       <div>
-        <h2 style="font-size:34px;margin:10px 0 8px">Le Cabaret des Rêves</h2>
-        <p class="lead" style="margin-bottom:18px">« Une romance à Montmartre » — comédie musicale, avec les danseuses de U'Fit.</p>
+        <div class="eyebrow">Prochain spectacle</div>
+        <h2 style="font-size:34px;margin:10px 0 8px">Une histoire de Jazz…</h2>
+        <p class="lead" style="margin-bottom:18px">Le nouveau cabaret-jazz du jazz band Les Poissons Rouges et des Crazy Paillettes, la troupe de U'Fit. Du jazz, des rires et des émotions, avec des danseuses et des musiciens sur scène.</p>
         <ul class="dates">
-          <li><a href="https://www.helloasso.com/associations/dreamshowprod/evenements/le-cabaret-des-reves-aumetz" target="_blank" rel="noopener">26 septembre 2026<small>Aumetz</small></a></li>
-          <li><a href="https://www.helloasso.com/associations/dreamshowprod/evenements/le-cabaret-des-reves-112-terville" target="_blank" rel="noopener">3 octobre 2026<small>Le 112 · Terville</small></a></li>
+          <li>Samedi 20 mars 2027, 20 h 30<small>Salle des fêtes · Corny-sur-Moselle, près de Metz</small></li>
+          <li>Dimanche 21 mars 2027, 15 h<small>Salle des fêtes · Corny-sur-Moselle, près de Metz</small></li>
         </ul>
         <a href="spectacles.html" class="btn btn-red">Voir les spectacles</a>
       </div>
     </div>
+    <div data-apres="2027-03-21T20:00:00+01:00" style="display:none"><a href="spectacles.html" class="btn btn-red">Voir les spectacles</a></div>
   </div>
 </section>
 
@@ -218,5 +220,10 @@
 </script>
 <script src="/promo.js" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script>
+/* Prochain spectacle : masqué tout seul une fois la dernière représentation passée. */
+document.querySelectorAll('[data-fin]').forEach(function(e){if(new Date()>new Date(e.getAttribute('data-fin')))e.style.display='none'});
+document.querySelectorAll('[data-apres]').forEach(function(e){if(new Date()>new Date(e.getAttribute('data-apres')))e.style.display=''});
+</script>
 </body>
 </html>

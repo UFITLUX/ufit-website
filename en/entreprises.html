@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Companies — U'Fit Luxembourg</title>
-<meta name="description" content="U'Fit for companies: dance-based team building, events, and regular fitness classes (stretching, strength) at your workplace. Bespoke quote."/>
+<title>Corporate shows, fitness and team building — U'Fit Luxembourg</title>
+<meta name="description" content="A show for your event, fitness at lunchtime, team-building workshops and back-care sessions: U'Fit comes to your company in Luxembourg. Bespoke quote."/>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -16,17 +16,28 @@
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="U'Fit Luxembourg"/>
 <meta property="og:locale" content="en_GB"/>
-<meta property="og:title" content="Corporate sport &amp; dance in Luxembourg — U'Fit"/>
-<meta property="og:description" content="Dance-based team building, events and regular fitness classes (stretching, strength) at your workplace in Luxembourg. Bespoke quote."/>
+<meta property="og:title" content="Corporate shows, fitness and team building — U'Fit Luxembourg"/>
+<meta property="og:description" content="A show for your event, fitness at lunchtime, team-building workshops and back-care sessions: U'Fit comes to your company in Luxembourg. Bespoke quote."/>
 <meta property="og:url" content="https://ufit.lu/en/entreprises.html"/>
-<meta property="og:image" content="https://ufit.lu/assets/entreprise-hero.jpg"/>
+<meta property="og:image" content="https://ufit.lu/assets/pro-bureau.jpg"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"DanceSchool","name":"U'Fit Luxembourg","sameAs":["https://www.instagram.com/ufitluxembourg/","https://www.youtube.com/@ufitluxembourg","https://www.facebook.com/ufitluxembourg"],"description":"Dance, cabaret and show studio in Luxembourg: adult Broadway Jazz and Cabaret classes, wedding dances, shows.","url":"https://ufit.lu","email":"ufitlux@gmail.com","telephone":"+33642873181","priceRange":"€€","address":{"@type":"PostalAddress","streetAddress":"15 Avenue de la Faïencerie","addressLocality":"Luxembourg","postalCode":"L-1510","addressCountry":"LU"},"areaServed":"Luxembourg"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does it cost?","acceptedAnswer":{"@type":"Answer","text":"Prices are by quotation and depend on the format, length and date. Tell us about your project and we will reply within 48 hours."}},{"@type":"Question","name":"How much space is needed?","acceptedAnswer":{"@type":"Answer","text":"For fitness, team-building or back-care workshops, a room where the tables can be pushed aside. For a show, tell us how much space you have: the performance is adapted to it."}},{"@type":"Question","name":"Who provides the sound system and equipment?","acceptedAnswer":{"@type":"Answer","text":"We bring what is needed to play the music, or use your own system if you have one. Mats and small sports equipment are for you to provide. For a show, the sound system is agreed with you before the quote."}},{"@type":"Question","name":"What times are you available?","acceptedAnswer":{"@type":"Answer","text":"We agree the time slot together, according to your schedule and our availability."}},{"@type":"Question","name":"How many people can take part?","acceptedAnswer":{"@type":"Answer","text":"For fitness and team-building workshops there is no maximum set in advance: it all depends on the space available. For back-care workshops, tell us the number of participants and we will organise the groups with you."}},{"@type":"Question","name":"Do you need to be able to dance or be fit?","acceptedAnswer":{"@type":"Answer","text":"No. We adapt the session and the routine to the group. Comfortable clothes are all you need."}},{"@type":"Question","name":"How far in advance should we book?","acceptedAnswer":{"@type":"Answer","text":"For a short show, three months is ideal. For a bespoke creation or a routine with your teams, we set the schedule together. For classes or a workshop there is no fixed lead time: the first date is agreed with you, depending on everyone's availability."}},{"@type":"Question","name":"In which language?","acceptedAnswer":{"@type":"Answer","text":"In French or in English."}},{"@type":"Question","name":"Are you insured?","acceptedAnswer":{"@type":"Answer","text":"Yes. Team U'Fit is a Luxembourg non-profit association (asbl) and holds public liability insurance. The certificate and invoice are provided on request."}}]}</script>
 <link rel="stylesheet" href="/style.css">
 <style>
 /* Companies page: OFFER cards with no call to action -> no dynamic hover effect */
 .card:hover{transform:none}
 .card:hover .cbg{transform:none}
+/* Readable text on light photos */
+#offres .card .cbody{width:100%;padding-top:56px;background:linear-gradient(180deg,rgba(10,10,10,0) 0%,rgba(10,10,10,.75) 34%,rgba(10,10,10,.9) 100%)}
+#offres .card .k{color:var(--or2);font-weight:600}
+#offres .card p{max-width:none}
+/* Back care: three programmes, then the note */
+.formules{grid-template-columns:repeat(3,1fr)}
+.asavoir{margin-top:22px;padding:20px 24px;border:1px solid var(--or);border-radius:10px;background:rgba(200,169,110,.1);display:flex;gap:22px;align-items:baseline}
+.asavoir strong{color:var(--or2);white-space:nowrap}
+.asavoir p{margin:0;color:var(--ivoire)}
+@media(max-width:860px){.formules{grid-template-columns:1fr}.asavoir{flex-direction:column;gap:6px}}
 </style>
 <meta name="msvalidate.01" content="D6CDC6D208544F20F2C8E965003C258A" />
 </head>
@@ -43,58 +54,148 @@
 </div></header>
 
 <section class="phero">
-  <div class="bg" style="background-image:url('/assets/entreprise-hero.jpg'); background-position:center 22%"></div><div class="ov"></div>
+  <div class="bg" style="background-image:url('/assets/pro-bureau.jpg'); background-position:center 22%"></div><div class="ov"></div>
   <div class="inner">
     <h1>Movement <span class="g">inside your company</span></h1>
+    <p class="lead">A show for your evening event, fitness classes at lunchtime, a sports or performing arts team-building workshop, a back-care programme for your teams. Anywhere in Luxembourg.</p>
+    <div class="actions" style="justify-content:center">
+      <a href="#devis" class="btn btn-red">Request a quote</a>
+      <a href="#offres" class="btn btn-wa">See what we offer</a>
+    </div>
   </div>
 </section>
 
-<!-- OFFERS -->
-<section class="section">
+<section class="section center" id="offres" style="scroll-margin-top:90px">
   <div class="wrap">
-    <h2 class="sec-title">Two ways to move together</h2>
-    <div class="grid">
-      <div class="card feature">
-        <div class="cbg" style="background-image:url('/assets/cabaret-groupe.jpg')"></div>
-        <div class="cbody"><h3>Team building &amp; parties</h3><p>A fun, unifying workshop, plus dance entertainment for your company events: cohesion, laughter and sharing.</p></div>
+    <div class="eyebrow">What we offer</div>
+    <h2 class="sec-title">What can we organise for you?</h2>
+    <div class="grid grid-2" style="margin-top:30px">
+      <div class="card">
+        <div class="cbg" style="background-image:url('/assets/hero-spectacle.jpg')"></div>
+        <div class="cbody"><div class="k">Your event</div><h3>A show</h3><p>Our troupe, the Crazy Paillettes, or your own teams in a routine created for them.</p></div>
       </div>
       <div class="card">
-        <div class="cbg" style="background-image:url('/assets/studio-solo.jpg')"></div>
-        <div class="cbody"><h3>Regular fitness classes</h3><p>Stretching, strength training… regular group sessions right at your workplace.</p></div>
+        <div class="cbg" style="background-image:url('/assets/pro-fitness.jpg')"></div>
+        <div class="cbody"><div class="k">Day to day</div><h3>Fitness</h3><p>A 45-minute class on a theme chosen with you.</p></div>
+      </div>
+      <div class="card">
+        <div class="cbg" style="background-image:url('/assets/pro-danse.jpg')"></div>
+        <div class="cbody"><div class="k">Team spirit</div><h3>A sports or performing arts workshop</h3><p>Dance, fitness, bootcamp: a few hours for colleagues to share.</p></div>
+      </div>
+      <div class="card">
+        <div class="cbg" style="background-image:url('/assets/pro-dos.jpg')"></div>
+        <div class="cbody"><div class="k">Health at work</div><h3>Your teams' backs</h3><p>Understand the pain, build a routine, adjust the workstations.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- BENEFITS -->
 <section class="section alt">
+  <div class="wrap">
+    <div class="eyebrow">Your event</div>
+    <h2 class="sec-title">A show at your event</h2>
+    <p class="sec-lead">Year-end party, gala, opening, company anniversary: our troupe, the Crazy Paillettes, brings your event to life. With or without a stage, the performance adapts to your venue, even between the tables of a restaurant.</p>
+    <div class="reasons">
+      <div class="reason"><h3>Your teams, stars for a day</h3><p>Your employees learn a routine over a few sessions, then perform it for their colleagues: to get the dancing started, during dinner or at a team-building event. The number and length of the sessions are agreed with you.</p></div>
+      <div class="reason"><h3>The troupe at your event</h3><p>In costume, our dancers can welcome your guests, pose with them for photos and perform dance numbers throughout the evening.</p></div>
+      <div class="reason"><h3>A show written for you</h3><p>Your company, your colours, your anniversary: a fully bespoke creation for your business.</p></div>
+      <div class="reason"><h3>With singers and musicians</h3><p>Depending on your project, the show can also bring in other artists, such as actors or magicians.</p></div>
+    </div>
+    <p class="reassure" style="margin-top:22px">U'Fit has staged a new show every season since 2019. Our dancers also perform with the jazz band Les Poissons Rouges and in the musical <em>Le Cabaret des Rêves</em>, for which Meghan Krakowska choreographed some of the numbers and oversaw all the dancing. <a href="/en/spectacles.html" style="color:var(--or2);text-decoration:underline">See our shows</a></p>
+    <p class="reassure" style="margin-top:22px">Is your event coming up soon? Contact us and we will look at the options with you.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="eyebrow">Day to day</div>
+    <h2 class="sec-title">Fitness at lunchtime</h2>
+    <p class="sec-lead">Fitness in the broad sense: stretching, strength, mobility, cardio. The theme is chosen with you before we start, and the intensity is set so that everyone can keep up, from the fittest to complete beginners.</p>
+    <div class="reasons">
+      <div class="reason"><h3>45 minutes</h3><p>Your teams get moving over the lunch break.</p></div>
+      <div class="reason"><h3>No gym needed</h3><p>A room where the tables can be pushed aside is enough.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap">
+    <div class="eyebrow">Team spirit</div>
+    <h2 class="sec-title">A sports or performing arts workshop for colleagues</h2>
+    <p class="sec-lead">Dance, fitness, bootcamp or another team-building format: the content is agreed with you. Allow two or three hours during a seminar or a team afternoon, or several sessions spread out to suit your schedule. Open to all levels.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="eyebrow">Health at work</div>
+    <h2 class="sec-title">Your teams' backs</h2>
+    <p class="sec-lead"><strong>Back pain doesn't stop at the office door.</strong> Three programmes to understand it, learn to relieve it and adapt the workstation, to be taken separately or one after another.</p>
+    <div class="reasons formules">
+      <div class="reason"><h3>Know your back and learn to relieve it — 3 hrs</h3><p><strong>Move to understand where the pain comes from.</strong> Your teams leave with simple movements they can repeat from the very next day. Three one-hour modules: how the spine works, the deep muscles, too often neglected, then stretching and strengthening.</p></div>
+      <div class="reason"><h3>Master your back — 3 hrs</h3><p><strong>A routine that fits into a working day.</strong> Three one-hour modules: joint mobility, breathing matched to the movement of the spine, and strengthening the muscles we forget.</p></div>
+      <div class="reason"><h3>Office ergonomics — on site</h3><p><strong>The workstation should adapt to the person, not the other way round.</strong> Chair, desk height, screen: each workstation is adjusted to the person's build. Everyone leaves with exercises suited to their own aches and pains.</p></div>
+    </div>
+    <div class="asavoir"><strong>Good to know</strong><p>The first module is a presentation, no special clothing needed. The following ones are practical, in comfortable clothes. These workshops do not replace the advice of a health professional.</p></div>
+    <p class="reassure" style="margin-top:22px">Workshops designed by Julien Minot, author of <em>Votre dos ne souffre pas là où vous le pensez</em> (forthcoming, in French). Led by him or by Meghan Krakowska, depending on the programme.</p>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap">
+    <div class="eyebrow">In practice</div>
+    <h2 class="sec-title">How it works</h2>
+    <div class="reasons">
+      <div class="reason"><div class="i">1</div><h3>Your request</h3><p>The type of service, the number of people, the venue and the date.</p></div>
+      <div class="reason"><div class="i">2</div><h3>Our reply within 48 hours</h3><p>A conversation to clarify the space available, the timing and your expectations.</p></div>
+      <div class="reason"><div class="i">3</div><h3>Your quote</h3><p>Drawn up for your project, with no obligation on your part.</p></div>
+      <div class="reason"><div class="i">4</div><h3>The day itself</h3><p>On your premises or at your event venue.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
   <div class="wrap">
     <h2 class="sec-title">Good for your teams, good for you</h2>
     <div class="reasons">
-      <div class="reason"><div class="i">📈</div><h3>+6 to 9% productivity</h3><p>The measured gain for a sedentary employee who starts moving again.</p></div>
-      <div class="reason"><div class="i">💶</div><h3>−5 to 7% on health costs</h3><p>Fewer sick days, fewer musculoskeletal disorders.</p></div>
-      <div class="reason"><div class="i">🕐</div><h3>45 min over lunch</h3><p>Short, effective sessions that fit your schedule.</p></div>
-      <div class="reason"><div class="i">🤝</div><h3>Team cohesion</h3><p>You leave with something in common other than a project file.</p></div>
+      <div class="reason"><div class="i">📈</div><h3>+6 to 9% productivity</h3><p>The gain measured in a sedentary employee who becomes active again.</p></div>
+      <div class="reason"><div class="i">💶</div><h3>−5 to 7% on health spending</h3><p>Less sick leave, fewer musculoskeletal disorders.</p></div>
     </div>
-    <p class="reassure">Source: <a href="https://goodwill-management.com/pourquoi-promouvoir-sport-entreprise/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Goodwill Management study for MEDEF and CNOSF</a>, 2015.</p>
+    <p class="reassure">Source: <a href="https://goodwill-management.com/pourquoi-promouvoir-sport-entreprise/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Goodwill Management study for MEDEF and CNOSF</a>, 2015 (in French).</p>
   </div>
 </section>
 
-<!-- REFERENCES -->
-<section class="section center">
+<section class="section alt">
   <div class="wrap">
-    <h2 class="sec-title">A few references</h2>
-    <div class="refs" style="justify-content:center">
-      <span>Ministry of the Economy</span><span>LNDS</span><span>Crédit Agricole</span><span>KicheChef</span>
+    <h2 class="sec-title">They have trusted us</h2>
+    <div class="reasons">
+      <div class="reason"><h3>KicheChef</h3><p>A <em>Grease</em>-themed routine created for their year-end party.</p></div>
+      <div class="reason"><h3>LuxTrust</h3><p>A routine created for a team-building weekend.</p></div>
+      <div class="reason"><h3>Ministry of the Economy</h3><p>Regular classes on their premises.</p></div>
+      <div class="reason"><h3>LNDS and Crédit Agricole</h3><p>Regular classes for their teams.</p></div>
     </div>
   </div>
 </section>
 
-<!-- CTA -->
-<section class="section wine center contact">
+<section class="section faq">
+  <div class="wrap">
+    <h2 class="sec-title">Your questions, our answers</h2>
+    <details><summary>How much does it cost?</summary><p>Prices are by quotation and depend on the format, length and date. Tell us about your project and we will reply within 48 hours.</p></details>
+    <details><summary>How much space is needed?</summary><p>For fitness, team-building or back-care workshops, a room where the tables can be pushed aside. For a show, tell us how much space you have: the performance is adapted to it.</p></details>
+    <details><summary>Who provides the sound system and equipment?</summary><p>We bring what is needed to play the music, or use your own system if you have one. Mats and small sports equipment are for you to provide. For a show, the sound system is agreed with you before the quote.</p></details>
+    <details><summary>What times are you available?</summary><p>We agree the time slot together, according to your schedule and our availability.</p></details>
+    <details><summary>How many people can take part?</summary><p>For fitness and team-building workshops there is no maximum set in advance: it all depends on the space available. For back-care workshops, tell us the number of participants and we will organise the groups with you.</p></details>
+    <details><summary>Do you need to be able to dance or be fit?</summary><p>No. We adapt the session and the routine to the group. Comfortable clothes are all you need.</p></details>
+    <details><summary>How far in advance should we book?</summary><p>For a short show, three months is ideal. For a bespoke creation or a routine with your teams, we set the schedule together. For classes or a workshop there is no fixed lead time: the first date is agreed with you, depending on everyone's availability.</p></details>
+    <details><summary>In which language?</summary><p>In French or in English.</p></details>
+    <details><summary>Are you insured?</summary><p>Yes. Team U'Fit is a Luxembourg non-profit association (asbl) and holds public liability insurance. The certificate and invoice are provided on request.</p></details>
+  </div>
+</section>
+
+<section class="section wine center contact" id="devis" style="scroll-margin-top:90px">
   <div class="wrap">
     <h2 class="sec-title">A project for <span class="g">your company</span>?</h2>
-    <p class="lead" style="margin:0 auto 28px;max-width:48ch">Tell us what you need and we'll put together a tailored quote.</p>
+    <p class="lead" style="margin:0 auto 28px;max-width:48ch">Tell us the type of service, the number of people and the date you have in mind. Reply within 48 hours.</p>
     <div class="actions" style="justify-content:center">
       <a href="/en/contact.html" class="btn btn-red">Request a quote</a>
       <a href="https://wa.me/33642873181" target="_blank" rel="noopener" class="btn btn-wa">WhatsApp</a>

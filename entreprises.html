@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Entreprises — U'Fit Luxembourg</title>
-<meta name="description" content="U'Fit en entreprise : team building dansé, événements, et cours de sport réguliers (stretching, renforcement musculaire) dans vos locaux. Devis sur mesure."/>
+<title>Spectacle, fitness et team building en entreprise — U'Fit Luxembourg</title>
+<meta name="description" content="Spectacle pour votre soirée, fitness sur la pause de midi, atelier de cohésion, ateliers dos : U'Fit intervient dans votre entreprise au Luxembourg. Sur devis."/>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -16,17 +16,28 @@
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="U'Fit Luxembourg"/>
 <meta property="og:locale" content="fr_FR"/>
-<meta property="og:title" content="Sport &amp; danse en entreprise à Luxembourg — U'Fit"/>
-<meta property="og:description" content="Team building dansé, événements et cours de sport réguliers (stretching, renforcement) dans vos locaux au Luxembourg. Devis sur mesure."/>
+<meta property="og:title" content="Spectacle, fitness et team building en entreprise — U'Fit Luxembourg"/>
+<meta property="og:description" content="Spectacle pour votre soirée, fitness sur la pause de midi, atelier de cohésion, ateliers dos : U'Fit intervient dans votre entreprise au Luxembourg. Sur devis."/>
 <meta property="og:url" content="https://ufit.lu/entreprises.html"/>
-<meta property="og:image" content="https://ufit.lu/assets/entreprise-hero.jpg"/>
+<meta property="og:image" content="https://ufit.lu/assets/pro-bureau.jpg"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"DanceSchool","name":"U'Fit Luxembourg","sameAs":["https://www.instagram.com/ufitluxembourg/","https://www.youtube.com/@ufitluxembourg","https://www.facebook.com/ufitluxembourg"],"description":"Studio de danse, cabaret et spectacle au Luxembourg : cours adultes Broadway Jazz et Cabaret, danse de mariage, spectacles.","url":"https://ufit.lu","email":"ufitlux@gmail.com","telephone":"+33642873181","priceRange":"€€","address":{"@type":"PostalAddress","streetAddress":"15 Avenue de la Faïencerie","addressLocality":"Luxembourg","postalCode":"L-1510","addressCountry":"LU"},"areaServed":"Luxembourg"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quel est le tarif ?","acceptedAnswer":{"@type":"Answer","text":"Sur devis. Le prix dépend du format, de la durée et de la date. Décrivez-nous votre projet, nous vous répondons sous 48 h."}},{"@type":"Question","name":"Quelle place faut-il ?","acceptedAnswer":{"@type":"Answer","text":"Pour le fitness, les ateliers de cohésion ou le dos, une pièce où l'on peut pousser les tables. Pour un spectacle, dites-nous la place dont vous disposez : la prestation est adaptée à votre espace."}},{"@type":"Question","name":"Qui fournit la sonorisation et le matériel ?","acceptedAnswer":{"@type":"Answer","text":"Nous apportons le nécessaire pour diffuser la musique, ou nous utilisons votre installation si vous en avez une. Les tapis et le petit matériel de sport sont à prévoir de votre côté. Pour un spectacle, la sonorisation est définie avec vous avant le devis."}},{"@type":"Question","name":"Sur quels créneaux intervenez-vous ?","acceptedAnswer":{"@type":"Answer","text":"Le créneau est à définir ensemble, selon votre organisation et nos disponibilités."}},{"@type":"Question","name":"Combien de personnes peuvent participer ?","acceptedAnswer":{"@type":"Answer","text":"Pour le fitness et les ateliers de cohésion, il n'y a pas de maximum fixé à l'avance : tout dépend de l'espace disponible. Pour les ateliers dos, indiquez-nous le nombre de participants : nous organisons les groupes avec vous."}},{"@type":"Question","name":"Faut-il savoir danser ou être sportif ?","acceptedAnswer":{"@type":"Answer","text":"Non. Nous adaptons la séance et la chorégraphie au groupe. Une tenue confortable suffit."}},{"@type":"Question","name":"Combien de temps à l'avance faut-il réserver ?","acceptedAnswer":{"@type":"Answer","text":"Pour un spectacle court, l'idéal est trois mois. Pour une création ou une chorégraphie avec vos équipes, le calendrier se définit ensemble. Pour des cours ou un atelier, il n'y a pas de délai fixe : la première date est fixée avec vous, selon les disponibilités de chacun."}},{"@type":"Question","name":"En quelle langue ?","acceptedAnswer":{"@type":"Answer","text":"En français ou en anglais."}},{"@type":"Question","name":"Êtes-vous assurés ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Team U'Fit est une asbl luxembourgeoise, assurée en responsabilité civile. L'attestation et la facture sont fournies sur demande."}}]}</script>
 <link rel="stylesheet" href="style.css">
 <style>
 /* Page entreprises : cards OFFRES sans appel à l'action -> pas d'effet hover dynamique */
 .card:hover{transform:none}
 .card:hover .cbg{transform:none}
+/* Textes lisibles sur les photos claires */
+#offres .card .cbody{width:100%;padding-top:56px;background:linear-gradient(180deg,rgba(10,10,10,0) 0%,rgba(10,10,10,.75) 34%,rgba(10,10,10,.9) 100%)}
+#offres .card .k{color:var(--or2);font-weight:600}
+#offres .card p{max-width:none}
+/* Dos : trois formules, puis l'information à part */
+.formules{grid-template-columns:repeat(3,1fr)}
+.asavoir{margin-top:22px;padding:20px 24px;border:1px solid var(--or);border-radius:10px;background:rgba(200,169,110,.1);display:flex;gap:22px;align-items:baseline}
+.asavoir strong{color:var(--or2);white-space:nowrap}
+.asavoir p{margin:0;color:var(--ivoire)}
+@media(max-width:860px){.formules{grid-template-columns:1fr}.asavoir{flex-direction:column;gap:6px}}
 </style>
 <meta name="msvalidate.01" content="D6CDC6D208544F20F2C8E965003C258A" />
 </head>
@@ -43,58 +54,158 @@
 </div></header>
 
 <section class="phero">
-  <div class="bg" style="background-image:url('/assets/entreprise-hero.jpg'); background-position:center 22%"></div><div class="ov"></div>
+  <div class="bg" style="background-image:url('/assets/pro-bureau.jpg'); background-position:center 22%"></div><div class="ov"></div>
   <div class="inner">
     <h1>Du mouvement <span class="g">dans votre entreprise</span></h1>
+    <p class="lead">Un spectacle pour votre soirée, du fitness sur la pause de midi, un atelier de cohésion sportif ou artistique, un programme pour le dos de vos équipes. Partout au Luxembourg.</p>
+    <div class="actions" style="justify-content:center">
+      <a href="#devis" class="btn btn-red">Demander un devis</a>
+      <a href="#offres" class="btn btn-wa">Découvrir nos prestations</a>
+    </div>
   </div>
 </section>
 
-<!-- OFFRES -->
-<section class="section">
+<!-- LES QUATRE OFFRES -->
+<section class="section center" id="offres" style="scroll-margin-top:90px">
   <div class="wrap">
-    <h2 class="sec-title">Deux façons de bouger ensemble</h2>
-    <div class="grid">
-      <div class="card feature">
-        <div class="cbg" style="background-image:url('/assets/cabaret-groupe.jpg')"></div>
-        <div class="cbody"><h3>Team building &amp; soirées</h3><p>Atelier fun et fédérateur, et animation danse pour vos soirées d'entreprise : cohésion, rire et partage.</p></div>
+    <div class="eyebrow">Nos prestations</div>
+    <h2 class="sec-title">Que pouvons-nous organiser pour vous ?</h2>
+    <div class="grid grid-2" style="margin-top:30px">
+      <div class="card">
+        <div class="cbg" style="background-image:url('/assets/hero-spectacle.jpg')"></div>
+        <div class="cbody"><div class="k">Votre soirée</div><h3>Un spectacle</h3><p>Notre troupe, les Crazy Paillettes, ou vos équipes dans une chorégraphie créée pour elles.</p></div>
       </div>
       <div class="card">
-        <div class="cbg" style="background-image:url('/assets/studio-solo.jpg')"></div>
-        <div class="cbody"><h3>Cours de sport réguliers</h3><p>Stretching, renforcement musculaire… des séances collectives régulières dans vos locaux.</p></div>
+        <div class="cbg" style="background-image:url('/assets/pro-fitness.jpg')"></div>
+        <div class="cbody"><div class="k">Au quotidien</div><h3>Le fitness</h3><p>Une séance de 45 minutes, sur un thème choisi avec vous.</p></div>
+      </div>
+      <div class="card">
+        <div class="cbg" style="background-image:url('/assets/pro-danse.jpg')"></div>
+        <div class="cbody"><div class="k">Cohésion</div><h3>Un atelier sportif ou artistique</h3><p>Danse, fitness, bootcamp : quelques heures à partager entre collègues.</p></div>
+      </div>
+      <div class="card">
+        <div class="cbg" style="background-image:url('/assets/pro-dos.jpg')"></div>
+        <div class="cbody"><div class="k">Santé au travail</div><h3>Le dos de vos équipes</h3><p>Comprendre la douleur, installer une routine, régler les postes de travail.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- BÉNÉFICES -->
+<!-- SPECTACLES -->
 <section class="section alt">
+  <div class="wrap">
+    <div class="eyebrow">Votre soirée</div>
+    <h2 class="sec-title">Un spectacle à votre soirée</h2>
+    <p class="sec-lead">Fête de fin d'année, gala, inauguration, anniversaire de la société : notre troupe, les Crazy Paillettes, anime votre événement. Avec ou sans scène : la prestation s'adapte à votre lieu, y compris au milieu des tables d'un restaurant.</p>
+    <div class="reasons">
+      <div class="reason"><h3>Vos équipes, stars d'un jour</h3><p>Vos salariés apprennent une chorégraphie en quelques séances, puis la présentent à leurs collègues : pour ouvrir la piste de danse, pendant le repas ou lors d'un team building. Le nombre et la durée des séances sont définis avec vous.</p></div>
+      <div class="reason"><h3>La troupe pendant votre soirée</h3><p>En costume, nos danseuses peuvent accueillir vos invités, poser avec eux pour les photos et assurer des passages dansés au fil de la soirée.</p></div>
+      <div class="reason"><h3>Un spectacle écrit pour vous</h3><p>Votre société, vos couleurs, votre anniversaire : une création entièrement personnalisée pour votre entreprise.</p></div>
+      <div class="reason"><h3>Avec des chanteurs et des musiciens</h3><p>Selon votre projet, le spectacle peut aussi réunir d'autres artistes, comme des comédiens ou des magiciens.</p></div>
+    </div>
+    <p class="reassure" style="margin-top:22px">U'Fit monte un nouveau spectacle chaque saison depuis 2019. Nos danseuses se produisent aussi avec le jazz band Les Poissons Rouges et dans la comédie musicale <em>Le Cabaret des Rêves</em>, pour laquelle Meghan Krakowska a créé des chorégraphies et supervisé l'ensemble des danses. <a href="spectacles.html" style="color:var(--or2);text-decoration:underline">Voir nos spectacles</a></p>
+    <p class="reassure" style="margin-top:22px">Votre événement est proche ? Contactez-nous : nous étudierons avec vous les possibilités.</p>
+  </div>
+</section>
+
+<!-- FITNESS -->
+<section class="section">
+  <div class="wrap">
+    <div class="eyebrow">Au quotidien</div>
+    <h2 class="sec-title">Le fitness sur la pause de midi</h2>
+    <p class="sec-lead">Du fitness au sens large : étirement, renforcement musculaire, mobilité, entraînement cardiovasculaire. Le thème est choisi avec vous avant de démarrer, et l'intensité est réglée pour que chacun suive, du plus sportif au débutant.</p>
+    <div class="reasons">
+      <div class="reason"><h3>45 minutes</h3><p>Vos équipes bougent sur le temps de midi.</p></div>
+      <div class="reason"><h3>Pas besoin de salle de sport</h3><p>Une pièce où l'on peut pousser les tables suffit.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DANSE -->
+<section class="section alt">
+  <div class="wrap">
+    <div class="eyebrow">Cohésion</div>
+    <h2 class="sec-title">Un atelier sportif ou artistique entre collègues</h2>
+    <p class="sec-lead">Danse, fitness, bootcamp ou autre format de team building : le contenu est défini avec vous. Comptez deux ou trois heures lors d'un séminaire ou d'un après-midi d'équipe, ou plusieurs séances réparties selon votre organisation. Accessible à tous les niveaux.</p>
+  </div>
+</section>
+
+<!-- LE DOS -->
+<section class="section">
+  <div class="wrap">
+    <div class="eyebrow">Santé au travail</div>
+    <h2 class="sec-title">Le dos de vos équipes</h2>
+    <p class="sec-lead"><strong>Le mal de dos ne reste pas à la porte du bureau.</strong> Trois formules pour le comprendre, apprendre à le soulager et adapter le poste de travail, à prendre séparément ou à la suite.</p>
+    <div class="reasons formules">
+      <div class="reason"><h3>Connaître son dos et apprendre à le soulager — 3 h</h3><p><strong>Bouger pour comprendre d'où vient la douleur.</strong> Vos équipes repartent avec des gestes simples, à refaire dès le lendemain. Trois modules d'une heure : le fonctionnement de la colonne vertébrale, les muscles profonds, trop souvent négligés, puis les étirements et le renforcement.</p></div>
+      <div class="reason"><h3>Maîtriser son dos — 3 h</h3><p><strong>Une routine qui tient dans une journée de travail.</strong> Trois modules d'une heure : mobilité des articulations, respiration accordée au mouvement de la colonne, et renforcement des muscles que l'on oublie.</p></div>
+      <div class="reason"><h3>Ergonomie au bureau — sur site</h3><p><strong>C'est au poste de travail de s'adapter à la personne, pas l'inverse.</strong> Chaise, hauteur de bureau, écran : chaque poste est ajusté selon la morphologie. Chacun repart avec des exercices adaptés à ses douleurs.</p></div>
+    </div>
+    <div class="asavoir"><strong>Bon à savoir</strong><p>Le premier module est une présentation, sans tenue particulière. Les suivants se pratiquent en tenue confortable. Ces ateliers ne remplacent pas l'avis d'un professionnel de santé.</p></div>
+    <p class="reassure" style="margin-top:22px">Ateliers conçus par Julien Minot, auteur de <em>Votre dos ne souffre pas là où vous le pensez</em> (à paraître). Animés par lui ou par Meghan Krakowska, selon la formule.</p>
+  </div>
+</section>
+
+<!-- COMMENT ÇA SE PASSE -->
+<section class="section alt">
+  <div class="wrap">
+    <div class="eyebrow">Concrètement</div>
+    <h2 class="sec-title">Le déroulement</h2>
+    <div class="reasons">
+      <div class="reason"><div class="i">1</div><h3>Votre demande</h3><p>Le type de prestation, le nombre de personnes, le lieu et la date.</p></div>
+      <div class="reason"><div class="i">2</div><h3>Notre réponse sous 48 h</h3><p>Un échange pour préciser l'espace disponible, les horaires et vos attentes.</p></div>
+      <div class="reason"><div class="i">3</div><h3>Votre devis</h3><p>Établi pour votre projet, sans engagement de votre part.</p></div>
+      <div class="reason"><div class="i">4</div><h3>Notre intervention</h3><p>Dans vos locaux ou sur le lieu de votre soirée.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BÉNÉFICES -->
+<section class="section">
   <div class="wrap">
     <h2 class="sec-title">Bon pour vos équipes, bon pour vous</h2>
     <div class="reasons">
       <div class="reason"><div class="i">📈</div><h3>+6 à 9 % de productivité</h3><p>Le gain mesuré chez un salarié sédentaire qui se remet à bouger.</p></div>
       <div class="reason"><div class="i">💶</div><h3>−5 à 7 % sur le budget santé</h3><p>Moins d'arrêts, moins de troubles musculo-squelettiques.</p></div>
-      <div class="reason"><div class="i">🕐</div><h3>45 min sur la pause midi</h3><p>Des séances courtes et efficaces, calées sur vos créneaux.</p></div>
-      <div class="reason"><div class="i">🤝</div><h3>Cohésion d'équipe</h3><p>On repart avec autre chose en commun qu'un dossier.</p></div>
     </div>
     <p class="reassure">Source : <a href="https://goodwill-management.com/pourquoi-promouvoir-sport-entreprise/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">étude Goodwill Management pour le MEDEF et le CNOSF</a>, 2015.</p>
   </div>
 </section>
 
 <!-- RÉFÉRENCES -->
-<section class="section center">
+<section class="section alt">
   <div class="wrap">
-    <h2 class="sec-title">Quelques références</h2>
-    <div class="refs" style="justify-content:center">
-      <span>Ministère de l'Économie</span><span>LNDS</span><span>Crédit Agricole</span><span>KicheChef</span>
+    <h2 class="sec-title">Ils nous ont fait confiance</h2>
+    <div class="reasons">
+      <div class="reason"><h3>KicheChef</h3><p>Une chorégraphie sur le thème de <em>Grease</em>, créée pour leur fête de fin d'année.</p></div>
+      <div class="reason"><h3>LuxTrust</h3><p>Une chorégraphie créée pour un week-end de team building.</p></div>
+      <div class="reason"><h3>Ministère de l'Économie</h3><p>Des cours réguliers dans leurs locaux.</p></div>
+      <div class="reason"><h3>LNDS et Crédit Agricole</h3><p>Des cours réguliers pour leurs équipes.</p></div>
     </div>
   </div>
 </section>
 
+<!-- FAQ -->
+<section class="section faq">
+  <div class="wrap">
+    <h2 class="sec-title">Vos questions, nos réponses</h2>
+    <details><summary>Quel est le tarif ?</summary><p>Sur devis. Le prix dépend du format, de la durée et de la date. Décrivez-nous votre projet, nous vous répondons sous 48 h.</p></details>
+    <details><summary>Quelle place faut-il ?</summary><p>Pour le fitness, les ateliers de cohésion ou le dos, une pièce où l'on peut pousser les tables. Pour un spectacle, dites-nous la place dont vous disposez : la prestation est adaptée à votre espace.</p></details>
+    <details><summary>Qui fournit la sonorisation et le matériel ?</summary><p>Nous apportons le nécessaire pour diffuser la musique, ou nous utilisons votre installation si vous en avez une. Les tapis et le petit matériel de sport sont à prévoir de votre côté. Pour un spectacle, la sonorisation est définie avec vous avant le devis.</p></details>
+    <details><summary>Sur quels créneaux intervenez-vous ?</summary><p>Le créneau est à définir ensemble, selon votre organisation et nos disponibilités.</p></details>
+    <details><summary>Combien de personnes peuvent participer ?</summary><p>Pour le fitness et les ateliers de cohésion, il n'y a pas de maximum fixé à l'avance : tout dépend de l'espace disponible. Pour les ateliers dos, indiquez-nous le nombre de participants : nous organisons les groupes avec vous.</p></details>
+    <details><summary>Faut-il savoir danser ou être sportif ?</summary><p>Non. Nous adaptons la séance et la chorégraphie au groupe. Une tenue confortable suffit.</p></details>
+    <details><summary>Combien de temps à l'avance faut-il réserver ?</summary><p>Pour un spectacle court, l'idéal est trois mois. Pour une création ou une chorégraphie avec vos équipes, le calendrier se définit ensemble. Pour des cours ou un atelier, il n'y a pas de délai fixe : la première date est fixée avec vous, selon les disponibilités de chacun.</p></details>
+    <details><summary>En quelle langue ?</summary><p>En français ou en anglais.</p></details>
+    <details><summary>Êtes-vous assurés ?</summary><p>Oui. Team U'Fit est une asbl luxembourgeoise, assurée en responsabilité civile. L'attestation et la facture sont fournies sur demande.</p></details>
+  </div>
+</section>
+
 <!-- CTA -->
-<section class="section wine center contact">
+<section class="section wine center contact" id="devis" style="scroll-margin-top:90px">
   <div class="wrap">
     <h2 class="sec-title">Un projet pour <span class="g">votre société</span> ?</h2>
-    <p class="lead" style="margin:0 auto 28px;max-width:48ch">Dites-nous vos besoins, on vous prépare un devis adapté.</p>
+    <p class="lead" style="margin:0 auto 28px;max-width:48ch">Indiquez-nous le type de prestation, le nombre de personnes et la date souhaitée. Réponse sous 48 h.</p>
     <div class="actions" style="justify-content:center">
       <a href="contact.html" class="btn btn-red">Demander un devis</a>
       <a href="https://wa.me/33642873181" target="_blank" rel="noopener" class="btn btn-wa">WhatsApp</a>
