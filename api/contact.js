@@ -140,7 +140,8 @@ module.exports = async (req, res) => {
 
   // Anti-spam 1 : champ piège rempli => on fait comme si tout allait bien
   if (b.botcheck) {
-    respond(req, res, next, true);
+    const entreprise = /^Demande entreprise/.test(String(b.subject || ""));
+    respond(req, res, entreprise ? "/merci.html" : next, true);
     return;
   }
 
@@ -154,6 +155,15 @@ module.exports = async (req, res) => {
   const prenom = String(b.Prénom || b.Prenom || b.prénom || b.prenom || "")
     .trim()
     .toLowerCase();
+  // Formulaire Entreprises : un contenu douteux n'est pas jeté, il part avec un objet
+  // marqué « [À vérifier] ». Une société donne volontiers son site, ou organise une
+  // « soirée casino » : mieux vaut un spam de plus qu'un client perdu en silence.
+  const estEntreprise = /^Demande entreprise/.test(String(b.subject || ""));
+  // Page de remerciement des envois bloqués : pas celle qu'on mesure.
+  const nextBloque = estEntreprise
+    ? next.startsWith("/en/") ? "/en/merci.html" : "/merci.html"
+    : next;
+  let douteux = false;
   const looksLikeSpam =
     /[Ѐ-ӿ]/.test(allText) || // cyrillique
     /\[url|\[\/url\]|\bhref\s*=|\bBTC\b|\bcrypto\b|\bcasino\b|\bbetting\b|\bgambl(?:e|ing)\b|\bpoker\b|\bslot\s*machine|\bjackpot\b|\bsportsbook\b|\bwager/i.test(
@@ -163,8 +173,11 @@ module.exports = async (req, res) => {
     (nom && nom === prenom && /https?:\/\//i.test(allText)); // nom=prenom + lien : signal de bot
   if (looksLikeSpam) {
     // On répond "ok" pour ne pas signaler au bot qu'il est filtré, mais on n'envoie rien.
-    respond(req, res, next, true);
-    return;
+    if (!estEntreprise) {
+      respond(req, res, next, true);
+      return;
+    }
+    douteux = true;
   }
 
   // Anti-spam 3 : spam de "link building" / SEO (cas Johnsonedife, sept. 2026).
@@ -193,8 +206,11 @@ module.exports = async (req, res) => {
     (nomsQuasiIdentiques && /https?:\/\//i.test(allText))
   ) {
     // Idem : on répond "ok" au bot, mais aucun mail n'est envoyé.
-    respond(req, res, next, true);
-    return;
+    if (!estEntreprise) {
+      respond(req, res, next, true);
+      return;
+    }
+    douteux = true;
   }
 
   // Anti-spam 4 : piège temporel. app.js note dans le champ caché « _t » le temps
@@ -211,11 +227,13 @@ module.exports = async (req, res) => {
     // lien : un visiteur sans JavaScript qui pose une simple question passe.
     (!tConnu && contientLien)
   ) {
-    respond(req, res, next, true);
+    respond(req, res, nextBloque, true);
     return;
   }
 
-  const subject = (b.subject || "Nouveau message — site U'Fit").toString();
+  const subject =
+    (douteux ? "[À vérifier] " : "") +
+    (b.subject || "Nouveau message — site U'Fit").toString();
   const replyTo =
     b.Email || b.email || b.contact_email || b.replyto || b["E-mail"] || "";
 

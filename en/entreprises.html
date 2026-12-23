@@ -38,6 +38,16 @@
 .asavoir strong{color:var(--or2);white-space:nowrap}
 .asavoir p{margin:0;color:var(--ivoire)}
 @media(max-width:860px){.formules{grid-template-columns:1fr}.asavoir{flex-direction:column;gap:6px}}
+/* Quote form */
+#devis .cform{max-width:720px}
+#devis .champ{flex:1;min-width:0}
+#devis label{display:block;margin:0 0 6px;font-size:14px;font-weight:600;color:var(--ivoire)}
+#devis .cform input,#devis .cform textarea,#devis .cform select{font-size:16px;border-color:rgba(200,169,110,.6)}
+#devis .cform select{width:100%;margin-bottom:14px;padding:13px 15px;border-radius:3px;border:1px solid rgba(200,169,110,.6);background:rgba(10,9,8,.4);color:var(--ivoire);font-family:var(--sans)}
+#devis .cform select option{background:#121011;color:#F2EBE0}
+#devis .cform ::placeholder{color:rgba(242,235,224,.75)}
+#devis .note{margin:4px 0 18px;font-size:14px;color:var(--ivoire)}
+#devis .note a{color:var(--or2);text-decoration:underline}
 </style>
 <meta name="msvalidate.01" content="D6CDC6D208544F20F2C8E965003C258A" />
 </head>
@@ -49,7 +59,7 @@
     <a href="/en/cours-adultes.html">Adult classes</a><a href="/en/cours-enfants.html">Kids' classes</a><a href="/en/mariage.html">Wedding</a><a href="/en/entreprises.html">Companies</a><a href="/en/ecoles.html">Schools</a><a href="/en/spectacles.html">Shows</a><a href="/en/a-propos.html">About</a><a href="/en/contact.html">Contact</a>
   </nav>
   <a href="/entreprises.html" class="lang-switch" aria-label="Version française">FR</a>
-  <a href="/en/contact.html" class="btn btn-red" style="padding:10px 20px">Quote</a>
+  <a href="#devis" class="btn btn-red" style="padding:10px 20px">Quote</a>
   <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
 </div></header>
 
@@ -195,11 +205,42 @@
 <section class="section wine center contact" id="devis" style="scroll-margin-top:90px">
   <div class="wrap">
     <h2 class="sec-title">A project for <span class="g">your company</span>?</h2>
-    <p class="lead" style="margin:0 auto 28px;max-width:48ch">Tell us the type of service, the number of people and the date you have in mind. Reply within 48 hours.</p>
-    <div class="actions" style="justify-content:center">
-      <a href="/en/contact.html" class="btn btn-red">Request a quote</a>
-      <a href="https://wa.me/33642873181" target="_blank" rel="noopener" class="btn btn-wa">WhatsApp</a>
-    </div>
+    <p class="lead" style="margin:0 auto 28px;max-width:48ch">Tell us about your project in a few lines. Reply within 48 hours.</p>
+      <form class="cform" action="/api/contact" method="POST">
+        <input type="hidden" name="subject" value="Demande entreprise (EN) — site U'Fit">
+        <input type="hidden" name="_next" value="/en/merci-entreprise.html">
+        <div class="row">
+          <div class="champ"><label for="d1">Company *</label><input id="d1" type="text" name="Company" autocomplete="organization" required></div>
+          <div class="champ"><label for="d2">Full name *</label><input id="d2" type="text" name="Name" autocomplete="name" required></div>
+        </div>
+        <div class="row">
+          <div class="champ"><label for="d3">Email *</label><input id="d3" type="email" name="Email" autocomplete="email" required></div>
+          <div class="champ"><label for="d4">Phone</label><input id="d4" type="tel" name="Phone" autocomplete="tel"></div>
+        </div>
+        <label for="d-p">What are you interested in? *</label>
+        <select id="d-p" name="Service" required>
+          <option value="">Choose…</option>
+          <option>A show</option>
+          <option>A dance routine with your team</option>
+          <option>Fitness</option>
+          <option>A team-building workshop</option>
+          <option>A back-care workshop</option>
+          <option>Several services</option>
+          <option>To be decided together</option>
+        </select>
+        <div class="row">
+          <div class="champ"><label for="d5">Date or period</label><input id="d5" type="text" name="Preferred date" placeholder="E.g. 12 June, or during September"></div>
+          <div class="champ"><label for="d6">Number of participants or guests</label><input id="d6" type="text" name="Number of people" placeholder="E.g. about 30"></div>
+        </div>
+        <label for="d-m">Your project (venue, occasion, expectations)</label>
+        <textarea id="d-m" name="Message" rows="4"></textarea>
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="note">* Required fields. Your details are used only to handle your request. <a href="/mentions-legales.html#rgpd">Learn more (in French)</a></p>
+        <div class="actions" style="justify-content:center">
+          <button type="submit" class="btn btn-red">Send my request</button>
+          <a href="https://wa.me/33642873181?text=Hello%2C%20I%20am%20contacting%20you%20about%20a%20service%20for%20my%20company." target="_blank" rel="noopener" class="btn btn-wa">WhatsApp</a>
+        </div>
+      </form>
   </div>
 </section>
 

@@ -38,6 +38,16 @@
 .asavoir strong{color:var(--or2);white-space:nowrap}
 .asavoir p{margin:0;color:var(--ivoire)}
 @media(max-width:860px){.formules{grid-template-columns:1fr}.asavoir{flex-direction:column;gap:6px}}
+/* Formulaire de devis */
+#devis .cform{max-width:720px}
+#devis .champ{flex:1;min-width:0}
+#devis label{display:block;margin:0 0 6px;font-size:14px;font-weight:600;color:var(--ivoire)}
+#devis .cform input,#devis .cform textarea,#devis .cform select{font-size:16px;border-color:rgba(200,169,110,.6)}
+#devis .cform select{width:100%;margin-bottom:14px;padding:13px 15px;border-radius:3px;border:1px solid rgba(200,169,110,.6);background:rgba(10,9,8,.4);color:var(--ivoire);font-family:var(--sans)}
+#devis .cform select option{background:#121011;color:#F2EBE0}
+#devis .cform ::placeholder{color:rgba(242,235,224,.75)}
+#devis .note{margin:4px 0 18px;font-size:14px;color:var(--ivoire)}
+#devis .note a{color:var(--or2);text-decoration:underline}
 </style>
 <meta name="msvalidate.01" content="D6CDC6D208544F20F2C8E965003C258A" />
 </head>
@@ -49,7 +59,7 @@
     <a href="cours-adultes.html">Cours adultes</a><a href="cours-enfants.html">Cours enfants</a><a href="mariage.html">Mariage</a><a href="entreprises.html">Entreprises</a><a href="ecoles.html">Écoles</a><a href="spectacles.html">Spectacles</a><a href="a-propos.html">À propos</a><a href="contact.html">Contact</a>
   </nav>
   <a href="/en/entreprises.html" class="lang-switch" aria-label="English version">EN</a>
-  <a href="contact.html" class="btn btn-red" style="padding:10px 20px">Devis</a>
+  <a href="#devis" class="btn btn-red" style="padding:10px 20px">Devis</a>
   <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
 </div></header>
 
@@ -205,11 +215,42 @@
 <section class="section wine center contact" id="devis" style="scroll-margin-top:90px">
   <div class="wrap">
     <h2 class="sec-title">Un projet pour <span class="g">votre société</span> ?</h2>
-    <p class="lead" style="margin:0 auto 28px;max-width:48ch">Indiquez-nous le type de prestation, le nombre de personnes et la date souhaitée. Réponse sous 48 h.</p>
-    <div class="actions" style="justify-content:center">
-      <a href="contact.html" class="btn btn-red">Demander un devis</a>
-      <a href="https://wa.me/33642873181" target="_blank" rel="noopener" class="btn btn-wa">WhatsApp</a>
-    </div>
+    <p class="lead" style="margin:0 auto 28px;max-width:48ch">Décrivez-nous votre projet en quelques lignes. Réponse sous 48&nbsp;h.</p>
+      <form class="cform" action="/api/contact" method="POST">
+        <input type="hidden" name="subject" value="Demande entreprise — site U'Fit">
+        <input type="hidden" name="_next" value="/merci-entreprise.html">
+        <div class="row">
+          <div class="champ"><label for="d1">Société *</label><input id="d1" type="text" name="Société" autocomplete="organization" required></div>
+          <div class="champ"><label for="d2">Nom et prénom *</label><input id="d2" type="text" name="Nom" autocomplete="name" required></div>
+        </div>
+        <div class="row">
+          <div class="champ"><label for="d3">E-mail *</label><input id="d3" type="email" name="Email" autocomplete="email" required></div>
+          <div class="champ"><label for="d4">Téléphone</label><input id="d4" type="tel" name="Téléphone" autocomplete="tel"></div>
+        </div>
+        <label for="d-p">Prestation souhaitée *</label>
+        <select id="d-p" name="Prestation" required>
+          <option value="">Choisir…</option>
+          <option>Un spectacle</option>
+          <option>Une chorégraphie avec vos équipes</option>
+          <option>Du fitness</option>
+          <option>Un atelier de cohésion</option>
+          <option>Un atelier pour le dos</option>
+          <option>Plusieurs prestations</option>
+          <option>À définir ensemble</option>
+        </select>
+        <div class="row">
+          <div class="champ"><label for="d5">Date ou période</label><input id="d5" type="text" name="Date souhaitée" placeholder="Ex. : 12 juin, ou courant septembre"></div>
+          <div class="champ"><label for="d6">Nombre de participants ou d’invités</label><input id="d6" type="text" name="Nombre de personnes" placeholder="Ex. : 30 environ"></div>
+        </div>
+        <label for="d-m">Votre projet (lieu, occasion, attentes)</label>
+        <textarea id="d-m" name="Message" rows="4"></textarea>
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="note">* Champs obligatoires. Vos informations servent uniquement à traiter votre demande. <a href="mentions-legales.html#rgpd">En savoir plus</a></p>
+        <div class="actions" style="justify-content:center">
+          <button type="submit" class="btn btn-red">Envoyer ma demande</button>
+          <a href="https://wa.me/33642873181?text=Bonjour%2C%20je%20vous%20%C3%A9cris%20au%20sujet%20d%27une%20prestation%20pour%20mon%20entreprise." target="_blank" rel="noopener" class="btn btn-wa">WhatsApp</a>
+        </div>
+      </form>
   </div>
 </section>
 
