@@ -40,6 +40,8 @@
     { "source": "/questionnaire", "destination": "/mariage.html#questionnaire", "permanent": false },
     { "source": "/cadeau", "destination": "/cadeau.html", "permanent": false },
     { "source": "/gift", "destination": "/en/cadeau.html", "permanent": false },
+    { "source": "/cabaret-des-legendes", "destination": "/spectacles.html", "permanent": true },
+    { "source": "/entreprises-brouillon.html", "destination": "/entreprises.html", "permanent": true },
     { "source": "/ecoles", "destination": "/ecoles.html", "permanent": false },
     { "source": "/schools", "destination": "/en/ecoles.html", "permanent": false },
     { "source": "/questionnaire-mariage", "destination": "/mariage.html#questionnaire", "permanent": false },
