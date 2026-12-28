@@ -90,12 +90,4 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://ufit.lu/contact.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ufit.lu/en/contact.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ufit.lu/contact.html"/></url>
-  <url><loc>https://ufit.lu/cadeau.html</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ufit.lu/cadeau.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ufit.lu/en/cadeau.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ufit.lu/cadeau.html"/></url>
-  <url><loc>https://ufit.lu/en/cadeau.html</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ufit.lu/cadeau.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ufit.lu/en/cadeau.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ufit.lu/cadeau.html"/></url>
 </urlset>

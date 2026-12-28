@@ -57,7 +57,7 @@
       nom: "noel",
       actif: true,
       du: "11-01",
-      au: "12-25", // visible le 25, plus rien le 26
+      au: "12-25", // visible le 25, plus rien le 26 — mêmes dates dans middleware.js, qui ouvre la page cadeau
       href: function (en) {
         return en ? "/en/cadeau.html" : "/cadeau.html";
       },
