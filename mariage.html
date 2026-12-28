@@ -38,7 +38,7 @@
 </div></header>
 
 <section class="phero">
-  <div class="bg" style="background-image:url('/assets/mariage.jpg')"></div><div class="ov"></div>
+  <div class="bg" style="background-image:url('/assets/mariage.webp')"></div><div class="ov"></div>
   <div class="inner">
     <h1>Votre danse,<span class="g"> inoubliable</span></h1>
   </div>
@@ -201,7 +201,7 @@
       ok: "Thank you! Your request has been sent. We'll get back to you very soon.",
       err: "Sending failed. Please retry or e-mail us at ", opt: "optional" }
   };
-  var lang = (navigator.language || "fr").toLowerCase().indexOf("en") === 0 ? "en" : "fr";
+  var lang = (document.documentElement.lang === "en" || (navigator.language || "fr").toLowerCase().indexOf("en") === 0) ? "en" : "fr";
   // ── Styles ───────────────────────────────────────────────────────
   function injectStyles() {
     if (document.getElementById("ufit-wed-style")) return;

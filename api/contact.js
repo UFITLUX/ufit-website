@@ -111,6 +111,46 @@ function giftEmail(d) {
 </div>`;
 }
 
+// Accusé de réception du questionnaire mariage (mariés ou témoins). Sans IBAN ni
+// tarif : la formule cochée n'est pas définitive, Meghan appelle d'abord. On n'y
+// recopie rien de ce que la personne a saisi, pour qu'un robot ne puisse pas faire
+// partir son texte à quelqu'un d'autre avec notre adresse.
+function weddingEmail({ en, temoins }) {
+  const p = (t) =>
+    `<p style="font-size:15px;line-height:1.65;margin:0 0 16px">${t}</p>`;
+  const danse = en
+    ? temoins ? "the witnesses' choreography" : "your first dance"
+    : temoins ? "la chor&eacute;graphie des t&eacute;moins" : "votre ouverture de bal";
+  const body = en
+    ? p("Hello,") +
+      p(`Thank you! We have received your questionnaire for ${danse}.`) +
+      p("Meghan will read your answers, then call you to talk about your project. You will choose the package that suits you together. <strong>Nothing is final yet, and no payment is due at this stage.</strong>") +
+      p("Would you like to add some music, a video or a detail before then? Simply reply to this email.") +
+      p("See you soon,<br><em>Meghan &amp; the U'Fit team</em>")
+    : p("Bonjour,") +
+      p(`Merci ! Nous avons bien re&ccedil;u votre questionnaire pour ${danse}.`) +
+      p("Meghan va lire vos r&eacute;ponses, puis vous appeler pour parler de votre projet. Vous choisirez ensemble la formule qui vous convient. <strong>Rien n'est d&eacute;finitif, et vous n'avez rien &agrave; r&eacute;gler pour le moment.</strong>") +
+      p("Une musique, une vid&eacute;o ou une pr&eacute;cision &agrave; ajouter d'ici l&agrave; ? R&eacute;pondez simplement &agrave; ce mail.") +
+      p("&Agrave; tr&egrave;s vite,<br><em>Meghan &amp; l'&eacute;quipe U'Fit</em>");
+  const pied = en
+    ? ["Any questions? Message us on", "or at"]
+    : ["Une question, un souci ? &Eacute;crivez-nous sur", "ou &agrave;"];
+
+  return `<div style="margin:0;background:#f4f1ea;padding:24px 12px;font-family:Helvetica,Arial,sans-serif;color:#2b2b2b">
+  <div style="max-width:520px;margin:0 auto;background:#ffffff;border-top:4px solid #C8A96E;border-radius:4px;overflow:hidden">
+    <div style="padding:30px 34px">
+      <div style="font-size:26px;font-weight:bold;letter-spacing:.02em;color:#111">U<span style="color:#C8A96E">&#39;</span>Fit</div>
+      <div style="width:46px;height:2px;background:#C8A96E;margin:14px 0 22px"></div>
+      ${body}
+    </div>
+    <div style="background:#faf8f3;padding:16px 34px;font-size:12px;color:#6b665d;border-top:1px solid #eee">
+      ${pied[0]} <a href="https://wa.me/33642873181" style="color:#6b665d">WhatsApp</a> ${pied[1]} <a href="mailto:ufitlux@gmail.com" style="color:#6b665d">ufitlux@gmail.com</a>.
+      <div style="margin-top:10px">U&#39;Fit Luxembourg</div>
+    </div>
+  </div>
+</div>`;
+}
+
 function esc(s) {
   return String(s)
     .replace(/&/g, "&amp;")
@@ -277,7 +317,9 @@ module.exports = async (req, res) => {
     : `<p style="background:#faf8f3;border-left:3px solid #C8A96E;padding:12px 14px;margin:0 0 16px;font-size:14px;line-height:1.5"><strong>À vérifier :</strong> ce message ressemble à une publicité, mais il peut venir d'un vrai client. Si c'est un spam, supprimez-le sans cliquer sur les liens.${
         estBonCadeau
           ? `<br><br><strong>L'IBAN n'a pas été envoyé et la vente n'est pas dans l'admin.</strong> Si la demande est sérieuse, répondez à ce mail avec ces coordonnées :<br>Titulaire : ${BANK.holder}<br>IBAN : ${BANK.iban}<br>BIC : ${BANK.bic}<br>Communication : Bon cadeau · nom de l'acheteur`
-          : ""
+          : estMariage
+            ? "<br><br><strong>La personne n'a pas reçu l'accusé de réception automatique.</strong> Si la demande est sérieuse, appelez-la ou répondez à ce mail."
+            : ""
       }</p>`;
 
   const html = `<div style="font-family:Helvetica,Arial,sans-serif;color:#2b2b2b;max-width:560px">
@@ -321,7 +363,7 @@ module.exports = async (req, res) => {
   }
 
   // Bon cadeau : l'acheteur reçoit tout de suite l'IBAN, comme pour un
-  // abonnement. Les autres sujets ne déclenchent aucun envoi vers le visiteur.
+  // abonnement.
   // Demande douteuse : ni IBAN ni enregistrement, Meghan vérifie d'abord.
   if (estBonCadeau && replyTo && !douteux) {
     const acheteur = String(b.Nom || b.Name || b.nom || "").trim();
@@ -365,6 +407,39 @@ module.exports = async (req, res) => {
     } catch (e) {
       // Un mail de confirmation raté ne doit pas faire échouer la demande :
       // U'Fit a déjà reçu la sienne, Meghan peut relancer à la main.
+    }
+  }
+
+  // Questionnaire mariage : la personne reçoit un accusé de réception, dans sa langue.
+  // Rien si la demande est douteuse, ni si elle n'est pas passée par la page (« _t »).
+  const destinataire = String(b.replyto || "").trim();
+  if (
+    estMariage &&
+    !douteux &&
+    tConnu &&
+    /^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]+$/.test(destinataire)
+  ) {
+    const en = String(b.langue_demande || "").toUpperCase() === "EN";
+    try {
+      const accuse = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${RESEND_API_KEY}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from: FROM,
+          to: [destinataire],
+          reply_to: REPLY_FALLBACK,
+          subject: en
+            ? "We have received your wedding dance request"
+            : "Votre demande de danse de mariage est bien arrivée",
+          html: weddingEmail({ en, temoins: /témoins/i.test(String(b.subject)) }),
+        }),
+      });
+      if (!accuse.ok) console.error("Accusé mariage refusé par Resend :", accuse.status);
+    } catch (e) {
+      // U'Fit a déjà reçu la demande : l'accusé raté ne la fait pas échouer.
     }
   }
 
