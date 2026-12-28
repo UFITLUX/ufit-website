@@ -155,30 +155,41 @@ module.exports = async (req, res) => {
   const prenom = String(b.Prénom || b.Prenom || b.prénom || b.prenom || "")
     .trim()
     .toLowerCase();
-  // Formulaire Entreprises : un contenu douteux n'est pas jeté, il part avec un objet
-  // marqué « [À vérifier] ». Une société donne volontiers son site, ou organise une
-  // « soirée casino » : mieux vaut un spam de plus qu'un client perdu en silence.
+  // Un contenu douteux n'est pas jeté : il part avec un objet marqué « [À vérifier] ».
+  // Une société donne volontiers son site, ou organise une « soirée casino » : mieux
+  // vaut un spam de plus qu'un client perdu en silence (tous les formulaires depuis
+  // le 28/12/2026). Seules les signatures de robot restent bloquées sans bruit.
   const estEntreprise = /^Demande entreprise/.test(String(b.subject || ""));
   // Page de remerciement des envois bloqués : pas celle qu'on mesure.
   const nextBloque = estEntreprise
     ? next.startsWith("/en/") ? "/en/merci.html" : "/merci.html"
     : next;
-  let douteux = false;
-  const looksLikeSpam =
+  // Le questionnaire mariage demande des liens (musique, vidéos repérées) : ceux des
+  // plateformes habituelles n'y comptent pas comme du spam.
+  const estMariage = /^Mariage/.test(String(b.subject || ""));
+  const liensAttendus =
+    /https?:\/\/(?:[a-z0-9-]+\.)*(?:youtube\.com|youtu\.be|spotify\.com|deezer\.com|music\.apple\.com|instagram\.com|tiktok\.com|facebook\.com|pinterest\.(?:com|fr)|pin\.it|vimeo\.com)(?=[\/?#\s]|$)/gi;
+  const textePourLiens = estMariage ? allText.replace(liensAttendus, "") : allText;
+  const nbLiens = (textePourLiens.match(/https?:\/\//gi) || []).length;
+
+  // Signature de robot : code de forum ou balise HTML dans le texte. Personne n'écrit
+  // ça à la main. (« href= » seul peut figurer dans l'adresse d'une vraie vidéo.)
+  const signatureRobot = /\[url|\[\/url\]|<a\s[^>]*href\s*=/i.test(allText);
+  if (signatureRobot && !estEntreprise) {
+    // On répond "ok" pour ne pas signaler au bot qu'il est filtré, mais on n'envoie rien.
+    respond(req, res, next, true);
+    return;
+  }
+
+  const douteuxContenu =
     /[Ѐ-ӿ]/.test(allText) || // cyrillique
-    /\[url|\[\/url\]|\bhref\s*=|\bBTC\b|\bcrypto\b|\bcasino\b|\bbetting\b|\bgambl(?:e|ing)\b|\bpoker\b|\bslot\s*machine|\bjackpot\b|\bsportsbook\b|\bwager/i.test(
+    /\bBTC\b|\bcrypto\b|\bcasino\b|\bbetting\b|\bgambl(?:e|ing)\b|\bpoker\b|\bslot\s*machine|\bjackpot\b|\bsportsbook\b|\bwager/i.test(
       allText,
     ) || // pubs casino/crypto (peu importe le nombre de liens)
-    (allText.match(/https?:\/\//gi) || []).length >= 2 || // 2+ liens = spam
-    (nom && nom === prenom && /https?:\/\//i.test(allText)); // nom=prenom + lien : signal de bot
-  if (looksLikeSpam) {
-    // On répond "ok" pour ne pas signaler au bot qu'il est filtré, mais on n'envoie rien.
-    if (!estEntreprise) {
-      respond(req, res, next, true);
-      return;
-    }
-    douteux = true;
-  }
+    nbLiens >= 2 || // plusieurs liens
+    (estEntreprise && /\bhref\s*=/i.test(allText)) ||
+    (nom && nom === prenom && /https?:\/\//i.test(allText)); // nom = prénom + lien
+  let douteux = Boolean(signatureRobot || douteuxContenu);
 
   // Anti-spam 3 : spam de "link building" / SEO (cas Johnsonedife, sept. 2026).
   // Ces messages n'ont qu'UN seul lien, donc la règle des 2+ liens ne les voit pas.
@@ -200,11 +211,9 @@ module.exports = async (req, res) => {
   const long = nA.length <= nB.length ? nB : nA;
   const nomsQuasiIdentiques =
     court.length >= 6 && long.startsWith(court) && long.length - court.length <= 3;
-  if (
-    liensTldRisque.test(allText) ||
-    spamSeo.test(allText) ||
-    (nomsQuasiIdentiques && /https?:\/\//i.test(allText))
-  ) {
+  // De vrais gens s'appellent Martine Martin : ce signal-là ne bloque plus, il marque.
+  if (nomsQuasiIdentiques && /https?:\/\//i.test(allText)) douteux = true;
+  if (liensTldRisque.test(allText) || spamSeo.test(allText)) {
     // Idem : on répond "ok" au bot, mais aucun mail n'est envoyé.
     if (!estEntreprise) {
       respond(req, res, next, true);
@@ -237,6 +246,8 @@ module.exports = async (req, res) => {
   const replyTo =
     b.Email || b.email || b.contact_email || b.replyto || b["E-mail"] || "";
 
+  const estBonCadeau = /bon cadeau|gift voucher/i.test(subject);
+
   const skip = new Set([
     "access_key",
     "botcheck",
@@ -260,8 +271,18 @@ module.exports = async (req, res) => {
     })
     .join("");
 
+  // Ce que Meghan doit savoir quand le message est douteux.
+  const avertissement = !douteux
+    ? ""
+    : `<p style="background:#faf8f3;border-left:3px solid #C8A96E;padding:12px 14px;margin:0 0 16px;font-size:14px;line-height:1.5"><strong>À vérifier :</strong> ce message ressemble à une publicité, mais il peut venir d'un vrai client. Si c'est un spam, supprimez-le sans cliquer sur les liens.${
+        estBonCadeau
+          ? `<br><br><strong>L'IBAN n'a pas été envoyé et la vente n'est pas dans l'admin.</strong> Si la demande est sérieuse, répondez à ce mail avec ces coordonnées :<br>Titulaire : ${BANK.holder}<br>IBAN : ${BANK.iban}<br>BIC : ${BANK.bic}<br>Communication : Bon cadeau · nom de l'acheteur`
+          : ""
+      }</p>`;
+
   const html = `<div style="font-family:Helvetica,Arial,sans-serif;color:#2b2b2b;max-width:560px">
     <h2 style="color:#8B1A2A;margin:0 0 14px">${esc(subject)}</h2>
+    ${avertissement}
     <table style="font-size:15px;line-height:1.5">${rows}</table>
     <p style="margin-top:18px;font-size:12px;color:#a8a8a8">Envoyé depuis le formulaire de ufit.lu.</p>
   </div>`;
@@ -301,8 +322,8 @@ module.exports = async (req, res) => {
 
   // Bon cadeau : l'acheteur reçoit tout de suite l'IBAN, comme pour un
   // abonnement. Les autres sujets ne déclenchent aucun envoi vers le visiteur.
-  const estBonCadeau = /bon cadeau|gift voucher/i.test(subject);
-  if (estBonCadeau && replyTo) {
+  // Demande douteuse : ni IBAN ni enregistrement, Meghan vérifie d'abord.
+  if (estBonCadeau && replyTo && !douteux) {
     const acheteur = String(b.Nom || b.Name || b.nom || "").trim();
     const beneficiaire = String(b["Offert à"] || b["For whom"] || "").trim();
     const type = String(b["Type de bon"] || b["Voucher type"] || "").trim();
@@ -347,5 +368,11 @@ module.exports = async (req, res) => {
     }
   }
 
-  respond(req, res, next, true);
+  // La page de remerciement du bon cadeau promet l'IBAN « d'ici quelques instants » :
+  // pour une demande douteuse, on montre la page de remerciement ordinaire.
+  const nextFinal =
+    estBonCadeau && douteux
+      ? next.startsWith("/en/") ? "/en/merci.html" : "/merci.html"
+      : next;
+  respond(req, res, nextFinal, true);
 };
